@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 
 interface SkillCategory {
@@ -45,13 +49,33 @@ const skillCategories: SkillCategory[] = [
 ];
 
 export default function SkillBadge() {
+    const ref = useRef<HTMLDivElement>(null);
+    const isInView = useInView(ref, { once: true, amount: 0.2 });
+
     return (
-        <div className="space-y-6">
-            {skillCategories.map((category, catIndex) => (
-                <div
+        <motion.div
+            ref={ref}
+            className="space-y-6"
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            variants={{
+                hidden: {},
+                visible: {
+                    transition: { staggerChildren: 0.12 },
+                },
+            }}
+        >
+            {skillCategories.map((category) => (
+                <motion.div
                     key={category.label}
-                    className="fade-in-up"
-                    style={{ animationDelay: `${catIndex * 0.1}s` }}
+                    variants={{
+                        hidden: { opacity: 0, x: 30 },
+                        visible: {
+                            opacity: 1,
+                            x: 0,
+                            transition: { duration: 0.4, ease: "easeOut" },
+                        },
+                    }}
                 >
                     <div className="mb-3 flex items-center gap-2">
                         <div className={`h-2 w-2 rounded-full bg-gradient-to-r ${category.color}`} />
@@ -59,19 +83,43 @@ export default function SkillBadge() {
                             {category.label}
                         </span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <motion.div
+                        className="flex flex-wrap gap-2"
+                        variants={{
+                            hidden: {},
+                            visible: {
+                                transition: { staggerChildren: 0.04 },
+                            },
+                        }}
+                    >
                         {category.skills.map((skill) => (
-                            <Badge
+                            <motion.div
                                 key={skill}
-                                variant="outline"
-                                className="skill-glow border-white/10 bg-white/[0.03] px-3 py-1 text-sm font-normal text-zinc-300 hover:text-white"
+                                variants={{
+                                    hidden: { opacity: 0, scale: 0.7, filter: "blur(4px)" },
+                                    visible: {
+                                        opacity: 1,
+                                        scale: 1,
+                                        filter: "blur(0px)",
+                                        transition: { duration: 0.3 },
+                                    },
+                                }}
+                                whileHover={{
+                                    scale: 1.08,
+                                    transition: { duration: 0.2 },
+                                }}
                             >
-                                {skill}
-                            </Badge>
+                                <Badge
+                                    variant="outline"
+                                    className="skill-glow border-white/10 bg-white/[0.03] px-3 py-1 text-sm font-normal text-zinc-300 hover:text-white cursor-default"
+                                >
+                                    {skill}
+                                </Badge>
+                            </motion.div>
                         ))}
-                    </div>
-                </div>
+                    </motion.div>
+                </motion.div>
             ))}
-        </div>
+        </motion.div>
     );
 }

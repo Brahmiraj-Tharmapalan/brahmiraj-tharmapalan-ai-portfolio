@@ -126,9 +126,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     scroll-behavior: smooth;
   }
@@ -155,8 +157,15 @@
 }
 
 @keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 /* Card glow effect on hover */
@@ -197,9 +206,12 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4);
   }
+
   50% {
     box-shadow: 0 0 0 8px rgba(6, 182, 212, 0);
   }
@@ -249,4 +261,32 @@
 .skill-glow:hover {
   box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
   border-color: rgba(6, 182, 212, 0.5);
+}
+
+/* Adding mobile menu slide-in animation */
+@keyframes mobile-menu-item {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px) translateX(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.animate-mobile-menu-item {
+  animation: mobile-menu-item 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Aurora component container */
+.aurora-container {
+  width: 100%;
+  height: 100%;
+}
+
+.aurora-container canvas {
+  display: block;
 }
